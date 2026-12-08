@@ -50,10 +50,15 @@
   document.body.insertBefore(h,document.body.firstChild);root.classList.add("ps-enhanced");
  }
  function dock(){
+ var icons=[
+ '<path d="M3 11L12 3l9 8v10h-7v-6h-4v6H3z" fill="#77C4BA" stroke="#285E66" stroke-width="1.5" stroke-linejoin="round"/><path d="M2 12l10-9 10 9" fill="none" stroke="#E8AB55" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>',
+ '<path d="M4 4h6a3 3 0 1 1 6 0h4v6a3 3 0 1 0 0 6v4h-6a3 3 0 1 0-6 0H4v-6a3 3 0 1 0 0-6z" fill="#A99ADD" stroke="#64558C" stroke-width="1.25" stroke-linejoin="round"/>',
+ '<path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#F5C56D" stroke="#A77A31" stroke-width="1.5" stroke-linejoin="round"/>'
+ ];
   var n=document.createElement("nav");n.className="ps-dock";n.setAttribute("aria-label","Main navigation");
   [["index.html","🏠","Home"],["index.html#activities","🧩","Activities"],["progress.html","⭐","My Stars"]].forEach(function(x,i){
    var a=document.createElement("a");a.href=x[0];if((home&&i===0)||(file==="progress.html"&&i===2))a.setAttribute("aria-current","page");
-   var s=document.createElement("span");s.className="ps-dock__icon";s.setAttribute("aria-hidden","true");s.textContent=x[1];
+   var s=document.createElement("span");s.className="ps-dock__icon";s.setAttribute("aria-hidden","true");s.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'+icons[i]+'</svg>';
    var t=document.createElement("span");t.textContent=x[2];a.append(s,t);n.appendChild(a);
   });document.body.appendChild(n);
  }

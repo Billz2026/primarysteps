@@ -1,0 +1,106 @@
+/* Primary Steps compact layout standard — shared by every page.
+   Never lock page overflow or shrink interactive canvases; scroll when content requires it. */
+html.ps-unified.ps-lockdown:not(.ps-home):not(.ds-studio):not(.cs-studio) body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+html.ps-unified.ps-lockdown:not(.ps-home):not(.ds-studio):not(.cs-studio) .ps-shell__inner{min-height:66px;padding:4px clamp(12px,3vw,40px)}
+html.ps-unified.ps-lockdown:not(.ps-home) .ps-brand__new-icon{width:54px;height:52px}
+html.ps-unified.ps-lockdown:not(.ps-home) .ps-brand__name{font-size:clamp(20px,1.9vw,26px)}
+html.ps-unified.ps-lockdown:not(.ps-home) .ps-shell__button{min-height:46px;padding:7px 13px}
+html.ps-unified.ps-lockdown .ps-dock__icon{display:grid;place-items:center;width:28px;height:28px}
+html.ps-unified.ps-lockdown .ps-dock__icon svg{display:block;width:26px;height:26px}
+html.ps-unified.ps-lockdown:not(.ps-home):not(.ds-studio):not(.cs-studio) .ps-dock a{min-height:48px}
+html.ps-unified.ps-lockdown{scroll-padding-top:80px;scroll-padding-bottom:85px}
+html.ps-unified.ps-lockdown [hidden]{display:none!important}
+/* Menus: matching illustrated cards, compact introductions. */
+html.ps-unified.ps-lockdown.ps-subject-page .ps-subject-main{max-width:1320px;width:calc(100% - 48px);padding:12px 0 8px}
+html.ps-unified.ps-lockdown.ps-subject-page .ps-subject-hero{min-height:0;padding:12px 22px;gap:14px;border-radius:24px}
+html.ps-unified.ps-lockdown.ps-subject-page .ps-subject-hero h1{font-size:clamp(29px,3vw,42px);margin:5px 0}
+html.ps-unified.ps-lockdown.ps-subject-page .ps-subject-hero p{font-size:clamp(15px,1.4vw,18px);margin:0 0 7px}
+html.ps-unified.ps-lockdown.ps-subject-page .ps-subject-hero__eyebrow{font-size:11px;padding:4px 9px}
+html.ps-unified.ps-lockdown.ps-subject-page .ps-subject-hero__listen{min-height:44px;padding:7px 13px}
+html.ps-unified.ps-lockdown.ps-subject-page .ps-subject-hero__art{width:140px;height:105px}
+html.ps-unified.ps-lockdown.ps-subject-page .ps-subject-title{font-size:clamp(23px,2.4vw,30px);margin:13px 0 10px}
+html.ps-unified.ps-lockdown.ps-subject-page .ps-choice-grid{gap:14px}
+html.ps-unified.ps-lockdown.ps-subject-page:not([data-large-ui]) .ps-choice{min-height:clamp(180px,29vh,265px);padding:8px 14px 12px;border-radius:23px}
+html.ps-unified.ps-lockdown.ps-subject-page:not([data-large-ui]) .ps-choice__picture{height:clamp(105px,19vh,175px);width:95%}
+html.ps-unified.ps-lockdown.ps-subject-page .ps-choice__name{font-size:clamp(20px,2vw,29px)}
+html.ps-unified.ps-lockdown.ps-subject-page .ps-choice__arrow{width:38px;height:38px;border-radius:12px;font-size:20px}
+html.ps-unified.ps-lockdown.ps-subject-page .ps-subject-footer{padding:10px 0 4px}
+/* Premium learning pages: compact headings without changing answer or trace controls. */
+html.ps-unified.ps-lockdown:is(.ps-letter-premium,.ps-number-premium,.ps-progress-page) :is(.pl-main,.np-main,.pm-main){margin:10px auto 12px;width:min(1320px,calc(100% - 32px))}
+html.ps-unified.ps-lockdown:is(.ps-letter-premium,.ps-number-premium,.ps-progress-page) :is(.pl-heading,.np-header,.pm-header){padding:10px clamp(14px,2vw,26px);gap:12px}
+html.ps-unified.ps-lockdown:is(.ps-letter-premium,.ps-number-premium,.ps-progress-page) :is(.pl-heading h1,.np-header h1,.pm-header h1){font-size:clamp(26px,2.6vw,36px);margin:3px 0}
+html.ps-unified.ps-lockdown:is(.ps-letter-premium,.ps-number-premium,.ps-progress-page) :is(.pl-heading__mark,.np-header__mark,.pm-header__mark){width:62px;height:62px;border-radius:18px}
+html.ps-unified.ps-lockdown:is(.ps-letter-premium,.ps-number-premium,.ps-progress-page) :is(.pl-heading__mark img,.np-header__mark img,.pm-header__mark img){width:48px;height:48px}
+html.ps-unified.ps-lockdown:is(.ps-letter-premium,.ps-number-premium,.ps-progress-page) :is(.pl-find-cues,.pl-trace-cues,.pl-sound-cues,.np-count-cues,.np-trace-cues,.pm-cues){margin-top:4px;gap:5px}
+html.ps-unified.ps-lockdown:is(.ps-letter-premium,.ps-number-premium,.ps-progress-page) :is(.pl-body,.np-content,.pm-content){padding:12px clamp(12px,2vw,24px)}
+html.ps-unified.ps-lockdown:is(.ps-letter-premium,.ps-number-premium) :is(.pl-settings,.np-growups,.pl-nav,.np-nav,.pl-find-progress,.pl-sound-progress,.np-learning-progress){margin-top:8px;margin-bottom:0}
+html.ps-unified.ps-lockdown:is(.ps-letter-premium,.ps-number-premium) :is(.pl-settings,.np-growups,.pl-find-progress,.pl-sound-progress,.np-learning-progress){padding:8px 12px}
+html.ps-unified.ps-lockdown:is(.ps-letter-premium,.ps-number-premium) :is(.pl-feedback,.np-feedback){margin-block:6px;padding:8px 12px}
+@media(min-width:900px){
+ html.ps-unified.ps-lockdown.ps-letter-premium[data-letter-game="find"]:not([data-large-ui]) .pl-target-stage{padding:8px;min-height:0}
+ html.ps-unified.ps-lockdown.ps-letter-premium[data-letter-game="find"]:not([data-large-ui]) .pl-target{width:clamp(105px,18vh,155px);height:clamp(105px,18vh,155px)}
+ html.ps-unified.ps-lockdown.ps-number-premium[data-number-game="count"]:not([data-large-ui]) .np-count-visual{min-height:220px}
+}
+/* Other game layouts: reduce decorative spacing, keep play targets and controls intact. */
+html.ps-unified.ps-lockdown:is(.ps-game,.ps-v4,.ps-handwriting-game) :is(.hero,.ps-game-intro,.ps-v4-heading){margin-block:10px!important;padding:12px clamp(14px,2vw,25px)!important}
+html.ps-unified.ps-lockdown:is(.ps-game,.ps-v4,.ps-handwriting-game) :is(.hero h1,.ps-game-intro h1,.ps-v4-heading h1){font-size:clamp(26px,3vw,36px)!important;margin-block:0 5px}
+html.ps-unified.ps-lockdown:is(.ps-game,.ps-v4,.ps-handwriting-game) :is(.hero p,.ps-game-intro p,.ps-v4-heading p){margin-block:0 5px;font-size:16px}
+html.ps-unified.ps-lockdown:is(.ps-game,.ps-v4) :is(.card > .head,.cardHead){padding:10px 14px!important}
+html.ps-unified.ps-lockdown:is(.ps-game,.ps-v4) .card > .body{padding:12px!important}
+html.ps-unified.ps-lockdown:is(.ps-game,.ps-v4) .grid{gap:12px}
+html.ps-unified.ps-lockdown :is(.ps-play-instructions,.ps-question-audio){margin-block:6px;gap:8px;padding-block:6px}
+html.ps-unified.ps-lockdown.ps-shapes-page .ps-shape-main{padding:10px 0 12px}
+html.ps-unified.ps-lockdown.ps-shapes-page .ps-shape-hero{padding:12px 20px;gap:12px;border-radius:24px}
+html.ps-unified.ps-lockdown.ps-shapes-page .ps-shape-hero h1{font-size:clamp(27px,3vw,39px);margin:4px 0}
+html.ps-unified.ps-lockdown.ps-shapes-page .ps-shape-hero__art{flex-basis:125px}
+html.ps-unified.ps-lockdown.ps-shapes-page .ps-shape-hero__actions{margin-top:6px;gap:8px}
+html.ps-unified.ps-lockdown.ps-shapes-page .ps-shape-play{margin-top:10px;padding:12px 18px}
+html.ps-unified.ps-lockdown.ps-shapes-page :is(.ps-shape-play__heading,.ps-shape-step__heading){margin-bottom:8px}
+html.ps-unified.ps-lockdown.ps-shapes-page .ps-shape-step + .ps-shape-step{margin-top:10px}
+html.ps-unified.ps-lockdown.ps-shapes-page :is(.ps-shape-feedback,.ps-shape-actions){margin-top:8px}
+/* Progress dashboard, keep the existing reward logic and all records. */
+html.ps-unified.ps-lockdown.ps-progress-page .pm-intro{margin-bottom:8px;font-size:15px}
+html.ps-unified.ps-lockdown.ps-progress-page .pm-stat{min-height:92px;padding:8px}
+html.ps-unified.ps-lockdown.ps-progress-page .pm-section-heading{margin:12px 0 8px}
+html.ps-unified.ps-lockdown.ps-progress-page .pm-activity{padding:10px 12px}
+html.ps-unified.ps-lockdown.ps-progress-page .pm-activity__icon{width:40px;height:40px;font-size:21px}
+html.ps-unified.ps-lockdown.ps-progress-page .pm-activity__copy h3{font-size:18px}
+html.ps-unified.ps-lockdown.ps-progress-page .pm-activity__stars{margin:5px 0 3px;gap:8px}
+html.ps-unified.ps-lockdown.ps-progress-page .pm-activity__stars span{font-size:30px}
+html.ps-unified.ps-lockdown.ps-progress-page .pm-activity__link{margin-top:8px;min-height:44px;padding:7px 10px}
+html.ps-unified.ps-lockdown.ps-progress-page .pm-activity-grid{gap:10px}
+@media(min-width:1050px){html.ps-unified.ps-lockdown.ps-progress-page .pm-activity-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(min-width:760px) and (max-width:1049px){html.ps-unified.ps-lockdown.ps-progress-page .pm-activity-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+html.ps-unified.ps-lockdown.ps-progress-page .pm-growups{margin-top:10px}
+/* Parent Zone: compact section chooser, no settings removed. */
+html.ps-unified.ps-lockdown[data-page="settings.html"] .ps-parent-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+html.ps-unified.ps-lockdown[data-page="settings.html"] .ps-parent-tabs button{flex:1 1 120px;min-height:46px;border:1px solid var(--ps-edge);background:var(--ps-surface);color:var(--ps-ink);border-radius:12px;font-weight:800;cursor:pointer}
+html.ps-unified.ps-lockdown[data-page="settings.html"] .ps-parent-tabs button[aria-pressed="true"]{background:var(--ps-soft);border-color:var(--ps-teal);color:var(--ps-ink)}
+html.ps-unified.ps-lockdown[data-page="settings.html"] .setting{padding:12px;margin-bottom:8px}
+html.ps-unified.ps-lockdown[data-page="settings.html"] .setting h3{margin:0 0 4px}
+html.ps-unified.ps-lockdown[data-page="settings.html"] .setting p{margin:0}
+@media(max-width:660px){
+ html.ps-unified.ps-lockdown:not(.ps-home) .ps-brand__new-icon{width:46px;height:44px}
+ html.ps-unified.ps-lockdown:not(.ps-home) .ps-shell__inner{gap:5px;padding-inline:8px}
+ html.ps-unified.ps-lockdown:not(.ps-home) .ps-shell__actions{gap:4px}
+ html.ps-unified.ps-lockdown:not(.ps-home) .ps-shell__button{padding:6px 8px}
+ html.ps-unified.ps-lockdown.ps-subject-page .ps-subject-main{width:calc(100% - 24px)}
+ html.ps-unified.ps-lockdown.ps-subject-page .ps-subject-hero{padding:10px 12px}
+ html.ps-unified.ps-lockdown.ps-subject-page .ps-subject-hero__art{width:85px;height:80px}
+ html.ps-unified.ps-lockdown.ps-subject-page .ps-choice-grid{gap:9px}
+ html.ps-unified.ps-lockdown.ps-subject-page:not([data-large-ui]) .ps-choice{min-height:166px;padding:8px}
+ html.ps-unified.ps-lockdown.ps-subject-page:not([data-large-ui]) .ps-choice__picture{height:104px}
+ html.ps-unified.ps-lockdown.ps-subject-page .ps-choice__name{font-size:19px}
+ html.ps-unified.ps-lockdown.ps-subject-page .ps-choice__arrow{width:30px;height:30px}
+ html.ps-unified.ps-lockdown.ps-progress-page .pm-activity-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ html.ps-unified.ps-lockdown.ps-progress-page .pm-activity__top{flex-wrap:wrap;gap:5px}
+}
+@media(max-width:390px){
+ html.ps-unified.ps-lockdown:not(.ps-home) .ps-brand__tagline{display:none}
+ html.ps-unified.ps-lockdown:not(.ps-home) .ps-brand__name{font-size:18px}
+ html.ps-unified.ps-lockdown:not(.ps-home) .ps-brand{gap:4px}
+ html.ps-unified.ps-lockdown.ps-progress-page .pm-activity-grid{grid-template-columns:1fr}
+}
+/* Accessibility mode wins over compact sizing. */
+html.ps-unified.ps-lockdown[data-large-ui] :is(.ps-shell__button,.ps-dock a,.ps-subject-hero__listen,.pm-activity__link,.ps-parent-tabs button){min-height:56px}
+html.ps-unified.ps-lockdown[data-large-ui] :is(.ps-choice__name,.pm-activity__copy h3){font-size:24px}

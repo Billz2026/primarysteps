@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="ps-lockdown">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -307,7 +307,7 @@ header{
 </style>
 <script>document.documentElement.classList.add("ps-unified");</script>
 <link rel="stylesheet" href="assets/css/primary-steps.css?v=7">
-<script src="assets/js/primary-steps.js?v=7" defer></script>
+<script src="assets/js/primary-steps.js?v=10" defer></script>
 
 
 <link rel="icon" type="image/x-icon" sizes="16x16 32x32" href="favicon.ico?v=20261023">
@@ -321,6 +321,7 @@ header{
 .ps-home-picks-controls select{width:100%;min-height:48px;border:2px solid var(--ps-edge);border-radius:13px;padding:8px 10px;background:var(--ps-surface);font:700 15px system-ui,sans-serif}
 @media(max-width:710px){.ps-home-picks-setting{flex-direction:column}.ps-home-picks-controls{width:100%;min-width:0}}
 </style>
+<link rel="stylesheet" href="assets/css/compact-layout.css?v=1">
 </head>
 
 <body>
@@ -603,5 +604,19 @@ header{
 })();
 </script>
 
+<script>
+(function(){
+ const panel=document.querySelector("main .panel");
+ if(!panel)return;
+ const groups=[["Learning",["simplePlay","homeFav1"]],["Sound",["soundEnabled","volume","voiceEnabled","autoplayWelcome"]],["Appearance",["themeSystem","reduceMotion","largeUI"]],["Maintenance",["resetStars","replayWelcomes","resetAll"]]];
+ const tabs=document.createElement("nav");tabs.className="ps-parent-tabs";tabs.setAttribute("aria-label","Settings sections");
+ const rows=Array.from(panel.querySelectorAll(".setting"));
+ const buckets=groups.map(g=>rows.filter(row=>g[1].some(id=>row.querySelector("#"+id))));
+ if(new Set(buckets.flat()).size!==rows.length)return;
+ const buttons=groups.map((g,i)=>{const b=document.createElement("button");b.type="button";b.textContent=g[0];b.addEventListener("click",()=>show(i));tabs.append(b);return b;});
+ function show(i){buttons.forEach((b,n)=>b.setAttribute("aria-pressed",String(n===i)));buckets.forEach((items,n)=>items.forEach(row=>row.hidden=n!==i));}
+ panel.before(tabs);show(0);
+})();
+</script>
 </body>
 </html>
