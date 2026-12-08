@@ -69,6 +69,44 @@ html.ps-home[data-large-ui] .ps-tile{min-height:220px}
 html.ps-home[data-large-ui] .ps-tile__label{font-size:28px}
 html.ps-home[data-large-ui] :is(.ps-listen,.ps-home-card__more,.ps-all-activities-btn,.ps-dock a){min-height:56px}
 :root.ps-home[data-theme="dark"] .ps-all-activities-btn{background:var(--ps-surface)!important;color:var(--ps-ink)}
+
+/* Compact homepage v2: primary navigation stays above the fold. */
+html.ps-home .ps-shell__inner{min-height:66px;padding:4px clamp(14px,3vw,40px)}
+html.ps-home .ps-brand__new-icon{width:54px;height:52px}
+html.ps-home .ps-brand__name{font-size:clamp(20px,1.9vw,26px)}
+html.ps-home .ps-brand__tagline{font-size:10px}
+html.ps-home .ps-welcome{padding:10px clamp(14px,2vw,26px);margin:10px 0 12px;gap:10px;grid-template-columns:minmax(0,1fr) 100px}
+html.ps-home .ps-welcome__message{display:flex;align-items:center;justify-content:space-between;gap:18px;min-width:0}
+html.ps-home .ps-welcome h1{font-size:clamp(27px,2.8vw,40px);margin:0 0 4px}
+html.ps-home .ps-welcome p{font-size:clamp(15px,1.3vw,18px);margin:0}
+html.ps-home .ps-listen{flex:none;min-height:44px}
+html.ps-home .ps-welcome__friend{width:94px;height:90px}
+html.ps-home .ps-welcome__friend svg{max-width:100%}
+html.ps-home .ps-section-head{margin:0 0 9px;gap:8px}
+html.ps-home .ps-section-head h2{font-size:clamp(22px,2.25vw,30px)}
+html.ps-home .ps-home-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px;min-width:0}
+html.ps-home .ps-all-activities-btn{width:auto;min-height:46px;margin:0;padding:7px 13px;font-size:15px;border-radius:13px;gap:7px}
+html.ps-home .ps-more-btn__chevron{font-size:18px}
+html.ps-home .ps-continue{min-height:46px}
+html.ps-home .ps-tile{min-height:clamp(172px,30vh,258px);padding:8px 13px 10px}
+html.ps-home .ps-tile__picture{height:clamp(105px,19vh,175px)}
+html.ps-home .ps-home-card__more{min-height:44px;padding:6px}
+html.ps-home .ps-dock a{min-height:48px}
+html.ps-home body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+@media(max-width:660px){
+ html.ps-home .ps-welcome{grid-template-columns:minmax(0,1fr) 75px;padding:10px 12px}
+ html.ps-home .ps-welcome__message{display:block}
+ html.ps-home .ps-welcome h1{font-size:25px}
+ html.ps-home .ps-welcome p{font-size:14px}
+ html.ps-home .ps-listen{margin-top:7px}
+ html.ps-home .ps-welcome__friend{width:72px;height:72px}
+ html.ps-home .ps-home-actions{justify-content:flex-start}
+ html.ps-home .ps-tile{min-height:156px;padding:6px 10px 10px}
+ html.ps-home .ps-tile__picture{height:101px}
+}
+html.ps-home[data-large-ui] .ps-tile{min-height:220px}
+html.ps-home[data-large-ui] :is(.ps-listen,.ps-home-card__more,.ps-all-activities-btn,.ps-dock a){min-height:56px}
+
 </style>
 <script src="assets/js/primary-steps.js?v=7" defer></script>
 <link rel="icon" type="image/x-icon" sizes="16x16 32x32" href="favicon.ico?v=20261023">
@@ -84,9 +122,9 @@ html.ps-home[data-large-ui] :is(.ps-listen,.ps-home-card__more,.ps-all-activitie
 </nav></div></header>
 <main class="ps-home-main">
 <section class="ps-welcome" aria-labelledby="welcome-title">
-<div class="ps-welcome__message"><span class="ps-eyebrow">WELCOME TO PRIMARY STEPS</span>
-<h1 id="welcome-title">Let's learn &amp; play!</h1>
-<p>Tap a picture to start.</p>
+<div class="ps-welcome__message">
+<div class="ps-welcome__words"><h1 id="welcome-title">Let's learn &amp; play!</h1>
+<p>Choose something fun to learn today.</p></div>
 <button class="ps-listen" id="ps-listen" type="button">🔊 Listen</button>
 </div>
 <div class="ps-welcome__friend" aria-label="Pip the friendly bear">
@@ -119,7 +157,9 @@ html.ps-home[data-large-ui] :is(.ps-listen,.ps-home-card__more,.ps-all-activitie
 <section id="activities" aria-labelledby="activities-heading">
 <div class="ps-section-head">
 <div><h2 id="activities-heading">Pick a picture to play</h2></div>
+<div class="ps-home-actions"><button id="ps-more-toggle" type="button" class="ps-more-btn ps-all-activities-btn" aria-expanded="false" aria-controls="ps-more"><span aria-hidden="true">🧩</span> <span class="ps-more-btn__label">See all activities</span> <span class="ps-more-btn__chevron" aria-hidden="true">↓</span></button>
 <a id="ps-continue" class="ps-continue" href="index.html#activities" hidden aria-label="Continue your last learning activity"><span class="ps-continue__icon" aria-hidden="true">▶&#xFE0E;</span><span><strong id="ps-continue-title">Continue learning</strong></span></a>
+</div>
 </div>
 <div class="ps-home-grid ps-home-grid--featured" id="ps-favourites">
 <div class="ps-home-card" data-activity="letters">
@@ -140,7 +180,7 @@ html.ps-home[data-large-ui] :is(.ps-listen,.ps-home-card__more,.ps-all-activitie
 </div>
 </div>
 </section>
-<button id="ps-more-toggle" type="button" class="ps-more-btn ps-all-activities-btn" aria-expanded="false" aria-controls="ps-more"><span aria-hidden="true">🧩</span> <span class="ps-more-btn__label">See all 12 activities</span> <span class="ps-more-btn__chevron" aria-hidden="true">↓</span></button>
+
 <section id="ps-more" class="ps-more-section" aria-labelledby="ps-more-heading" hidden>
 <div class="ps-more-header"><h2 id="ps-more-heading">More to explore</h2><p>Tap any picture to start.</p></div>
 <div class="ps-home-grid ps-home-grid--extra" id="ps-extra-activities">
